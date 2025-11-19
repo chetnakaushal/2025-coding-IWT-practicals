@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>em Example</title>
+  <style>
+    body {
+      background-color: lightgreen;
+      font-size: 16px; /* base font size */
+    }
+
+    p {
+      font-size: 1em; /* same as body = 16px */
+    }
+
+    /* When screen width >= 600px */
+    @media (min-width: 600px) {
+      body {
+        font-size: 20px; /* increase base size */
+        background-color: lightcoral;
+      }
+      p {
+        font-size: 1.5em; /* 1.5 × 20px = 30px */
+      }
+    }
+
+    /* When screen width >= 800px */
+    @media (min-width: 800px) {
+      body {
+        font-size: 24px; /* increase base size again */
+        background-color: lightblue;
+      }
+      p {
+        font-size: 2em; /* 2 × 24px = 48px */
+      }
+    }
+  </style>
+</head>
+<body>
+  <p>Resize the browser window to see the font size and background color change.</p>
+</body>
+</html>

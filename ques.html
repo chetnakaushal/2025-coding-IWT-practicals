@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radial Gradient Animation</title>
+<style>
+  body {
+    background-color: #f0f0f0;
+    display: flex;
+    height: 100vh;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .box {
+    width: 120px;
+    height: 120px;
+    border-radius: 12px;
+    position: relative;
+    animation: move 4s ease-in-out infinite alternate, gradientChange 4s linear infinite alternate;
+    background: radial-gradient(circle, #ff6b6b, #556270);
+  }
+
+  @keyframes move {
+    from { transform: translateX(0); }
+    to { transform: translateX(300px); }
+  }
+
+  @keyframes gradientChange {
+    0% {
+      background: radial-gradient(circle, #ff6b6b, #556270);
+    }
+    50% {
+      background: radial-gradient(circle, #4ecdc4, #1a535c);
+    }
+    100% {
+      background: radial-gradient(circle, #ffe66d, #ff6b6b);
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="box"></div>
+</body>
+</html>

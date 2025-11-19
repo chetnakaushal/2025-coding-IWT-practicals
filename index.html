@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Link state demo</title>
+
+  <style>
+    /* order matters: later rules override earlier ones when specificity is equal */
+    a:visited { color: purple; }  /* visited links */
+    a:hover   { color: green;  }  /* hovered links (overrides visited while hovering) */
+    a:link    { color: blue;   }  /* unvisited links */
+    
+    /* extra styling just to make the links easier to see */
+    body { font-family: sans-serif; padding: 2rem; }
+    p { margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+  <h2>Link states demo</h2>
+
+  <p>
+    Unvisited link (should appear <strong>blue</strong>):
+    <a href="https://example.com" target="_blank" rel="noopener">Go to example.com</a>
+  </p>
+
+  <p>
+    Visited link (click the first link, come back, then reload this page — it will show <strong>purple</strong> when not hovered):
+    <a href="https://example.com" target="_blank" rel="noopener">Visited example</a>
+  </p>
+
+  <p>
+    If you hover a visited link, it will appear <strong>green</strong> because
