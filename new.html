@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+       
+        div{
+            height:100px;
+            width:200px;
+            border:2px solid red;
+            /* transition: width 5s ease-in-out 3s;
+            /* transition-duration: 5s;
+            transition-timing-function: ease-in-out;
+            transition-delay: 3s; */
+            animation-name: anim;
+            animation-duration: 10s;
+            /* animation-direction: reverse\; */
+            animation-iteration-count: infinite;
+            position: relative;
+            border-radius: 50%;
+
+
+        }
+        @keyframes anim {
+            0%{background-color: red;top:0px;left:0px;}
+            25%{background-color: yellow;top:0px;left:300px;}
+            50%{background-color: green;top:300px;left:300px;}
+            75%{background-color: orange;top:300px;left:0px;}
+            100%{background-color: aqua;top:0px;left:0px;}
+        }
+    </style>
+
+</head>
+<body>
+<div>box1</div>
+</body>
+</html>
