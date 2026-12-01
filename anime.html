@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login with Random Anime GIF</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #101010;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    #login-box {
+      background: rgba(255,255,255,0.1);
+      padding: 30px;
+      border-radius: 10px;
+      width: 300px;
+      text-align: center;
+      box-shadow: 0 0 10px black;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #ff3ecb;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ff18c3;
+    }
+
+    #anime {
+      display: none;
+      text-align: center;
+    }
+
+    #anime img {
+      width: 350px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px black;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="login-box">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+  </div>
+
+  <div id="anime">
+    <h2>Welcome 🎉</h2>
+    <img id="animeGif" src="" alt="Anime GIF">
+  </div>
+
+  <script>
+    // Function to fetch a random Anime GIF
+    async function loadAnimeGif() {
+      let response = await fetch(
+        "https://g.tenor.com/v1/random?q=anime&key=LIVDSRZULELA&limit=1"
+      );
+
+      let data = await response.json();
+      let gifUrl = data.results[0].media[0].gif.url;
+
+      document.getElementById("animeGif").src = gifUrl;
+    }
+
+    // Login function
+    function login() {
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+
+      // Simple demo login
+      if (user === "user" && pass === "pass") {
+        document.getElementById("login-box").style.display = "none";
+        document.getElementById("anime").style.display = "block";
+
+        // Load a random anime GIF
+        loadAnimeGif();
+      } else {
+        alert("Invalid username or password");
+      }
+    }
+  </script>
+
+</body>
+</html>

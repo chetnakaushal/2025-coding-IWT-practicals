@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Typing Animation</title>
+
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f2f2f2;
+            margin: 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .typing {
+            width: 24ch; /* number of characters to show */
+            white-space: nowrap;
+            overflow: hidden;
+            border-right: 3px solid black;
+            font-size: 28px;
+            animation: typing 4s steps(24), blink .7s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 24ch; }
+        }
+
+        @keyframes blink {
+            from { border-color: black; }
+            to { border-color: transparent; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 class="typing">Welcome to CSS Typing Animation!</h1>
+
+</body>
+</html>

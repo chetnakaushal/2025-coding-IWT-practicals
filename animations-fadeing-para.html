@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fade In Paragraphs</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f8f8;
+            padding: 40px;
+        }
+
+        p {
+            opacity: 0;
+            animation: fadeIn 2s forwards;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        /* Delay for each paragraph */
+        p:nth-child(1) {
+            animation-delay: 0s;
+        }
+        p:nth-child(2) {
+            animation-delay: 1s;
+        }
+        p:nth-child(3) {
+            animation-delay: 2s;
+        }
+
+        /* Animation keyframes */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <p>This is the first paragraph. It fades in immediately.</p>
+    <p>This is the second paragraph. It fades in after 1 second.</p>
+    <p>This is the third paragraph. It fades in after 2 seconds.</p>
+
+</body>
+</html>
